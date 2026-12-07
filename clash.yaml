@@ -1,0 +1,18 @@
+# URnetwork residential egress
+mixed-port: 7890
+mode: rule
+proxies:
+  - name: "UR-US"
+    type: http
+    server: 06h4pkj0944gq4qpm7kgcidksh3q29639cmai2ogcekfpe2na6irp7kk7g.by-us-fmt-5-edge-3.bringyour.com
+    port: 7143
+    tls: true
+    skip-cert-verify: false
+    udp: false
+proxy-groups:
+  - name: "UR"
+    type: select
+    proxies: ["UR-US"]
+rules:
+  - GEOIP,CN,DIRECT
+  - MATCH,UR
